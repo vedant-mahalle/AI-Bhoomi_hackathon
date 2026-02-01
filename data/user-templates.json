@@ -1,0 +1,16 @@
+[
+  {
+    "id": "default",
+    "name": "Default Legal Notice",
+    "category": "Corporate Letterhead",
+    "description": "Standard legal notice template with professional formatting",
+    "primaryColor": "#0f2940",
+    "accentColor": "#005ac1",
+    "fileName": "default-template",
+    "fileSize": 0,
+    "fileType": "system",
+    "createdAt": "2026-01-31T06:42:41.618Z",
+    "updatedAt": "2026-01-31T06:42:41.618Z",
+    "isDefault": true
+  }
+]
