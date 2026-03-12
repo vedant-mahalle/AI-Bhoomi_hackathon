@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Legal Notice</title>
+    <link rel="stylesheet" href="legal_notice_style.css">
+</head>
+<body>
+<div class="page">
+    <header class="letterhead">
+        <div class="brand block">
+            <h1>{{ firm.lawyer_name }}</h1>
+            <p class="law-office">{{ firm.law_office }}</p>
+            <p class="credential">{{ firm.lawyer_credential }}</p>
+            {% if firm.tagline %}<p class="tagline">{{ firm.tagline }}</p>{% endif %}
+            {% if firm.mobile %}<p class="contact-line">Mobile: {{ firm.mobile }}</p>{% endif %}
+            {% if firm.contact_email %}<p class="contact-line">Email: {{ firm.contact_email }}</p>{% endif %}
+        </div>
+
+        <div class="seal">
+            {% if firm.logo_left %}
+            <div class="logo">
+                <img src="{{ firm.logo_left }}" alt="Seal">
+            </div>
+            {% else %}
+            <div class="logo">
+                <img src="image.png" alt="Scales of Justice" />
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="contact block right-align">
+            {% if firm.address_lines %}
+            <div class="address-lines">
+                {% for line in firm.address_lines %}
+                <p>{{ line }}</p>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% if firm.contact_phone %}<p>Phone: {{ firm.contact_phone }}</p>{% endif %}
+            {% if firm.court %}<p>{{ firm.court }}</p>{% endif %}
+        </div>
+    </header>
+
+    <section class="subject-banner">
+        <p class="delivery-line">{{ metadata.delivery or 'Legal Notice through email and RPAD' }}</p>
+        {% if subject_section and subject_section.text %}
+        <p class="subject-strong">{{ subject_section.text.replace('\n', ' ') }}</p>
+        {% endif %}
+    </section>
+
+    <div class="divider"></div>
+
+    {% if to_section and to_section.lines %}
+    <section class="recipient">
+        <p class="label">To</p>
+        <div class="recipient-block">
+            {% for line in to_section.lines %}
+            <p>{{ line }}</p>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+    
+    {% if metadata.key_points %}
+    <section class="key-points">
+        <p class="label">Key Points</p>
+        <ul>
+            {% for point in metadata.key_points %}
+            <li>{{ point }}</li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% endif %}
+
+    {% if from_section and from_section.lines %}
+    <section class="from-block">
+        <p class="label">From</p>
+        <div class="from-content">
+            {% for line in from_section.lines %}
+            <p>{{ line }}</p>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <section class="body">
+        {% for section in body_sections %}
+            {% if section.text %}
+            <div class="body-section">
+                <h3>{{ section.title }}</h3>
+                {% for paragraph in section.text.split('\n\n') %}
+                    <p>{{ paragraph.replace('\n', ' ') }}</p>
+                {% endfor %}
+            </div>
+            {% endif %}
+        {% endfor %}
+    </section>
+
+    {% if signature_section and signature_section.lines %}
+    <section class="signature-block">
+        {% for line in signature_section.lines %}
+        <p>{{ line }}</p>
+        {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if context_hits %}
+    <section class="context-appendix">
+        <h3>Retrieved Context</h3>
+        <ol>
+            {% for hit in context_hits %}
+            <li>
+                <p class="source"><strong>Source:</strong> {{ hit.metadata.source_label or hit.metadata.source or 'unknown' }}</p>
+                <p>{{ hit.document }}</p>
+            </li>
+            {% endfor %}
+        </ol>
+    </section>
+    {% endif %}
+
+    <footer class="footer">
+        <div class="office-label">OFFICE</div>
+        <div class="address">
+            {% for line in firm.address_lines %}
+            <p>{{ line }}</p>
+            {% endfor %}
+        </div>
+        <p class="generated">Generated on {{ generated_at.strftime('%d %B %Y %H:%M') }} • Model {{ model }}</p>
+    </footer>
+</div>
+</body>
+</html>

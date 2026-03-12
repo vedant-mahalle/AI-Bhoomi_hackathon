@@ -1,0 +1,37 @@
+# Python virtual environments
+.venv/
+venv/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Application data
+chroma_store/
+chroma_store_v2/
+Project/vedant_b_sir/chroma_store/
+Project/vedant_b_sir/chroma_store_v2/
+Project/vedant_b_sir/vedant/
+Project/vedant_b_sir/.env
+
+# Archives
+*.zip
+
+# Generated notices and reports
+generator/
+Project/vedant_b_sir/generated_notices/
+*.pdf
+
+# Cache / logs
+*.log
+logs/
